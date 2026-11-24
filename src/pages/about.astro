@@ -1,62 +1,39 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-type Person = {
-  name: string;
-  role: string;
-  mobile: string;
-};
-
-const people: Person[] = [
-  { name: "SASHA LANDAUER", role: "Editor, Writing", mobile: "max-md:order-1" },
-  {
-    name: "ANGELA BLACK",
-    role: "Editor, Art & Essays\nArt Director",
-    mobile: "max-md:order-2",
-  },
-  { name: "ARINA ZHURAVLEVA", role: "Designer", mobile: "max-md:order-5" },
-  {
-    name: "MADELINE HAZE CURTIS",
-    role: "Copyeditor",
-    mobile: "max-md:order-3",
-  },
-  {
-    name: "KATERINA PAVLIDIS",
-    role: "Reader, Poetry",
-    mobile: "max-md:order-4",
-  },
-  {
-    name: "MARY BERG",
-    role: "Curatorial Consultant",
-    mobile: "max-md:order-7",
-  },
-  {
-    name: "ANDI GRENE",
-    role: "Editorial Assistant, Writing",
-    mobile: "max-md:order-6",
-  },
-  {
-    name: "NEDA RAD",
-    role: "Growth Strategist & Marketing",
-    mobile: "max-md:order-9",
-  },
-  {
-    name: "TEDDY OGBORN",
-    role: "Social Media Lead",
-    mobile: "max-md:order-12",
-  },
-  {
-    name: "TAMSYN CHANDLER",
-    role: "Stockists Manager & Events",
-    mobile: "max-md:order-11",
-  },
-  {
-    name: "CROFT & JOHNSON LLP",
-    role: "Legal Counsel",
-    mobile: "max-md:order-10",
-  },
-  { name: "BASHAR EID", role: "Web Developer", mobile: "max-md:order-8" },
+const people = [
+  { name: "SASHA LANDAUER", role: "Editor, Writing" },
+  { name: "ANGELA BLACK", role: "Editor, Art & Essays\nArt Director" },
+  { name: "ARINA ZHURAVLEVA", role: "Designer" },
+  { name: "MADELINE HAZE CURTIS", role: "Copyeditor" },
+  { name: "KATERINA PAVLIDIS", role: "Reader, Poetry" },
+  { name: "MARY BERG", role: "Curatorial Consultant" },
+  { name: "ANDI GRENE", role: "Editorial Assistant, Writing" },
+  { name: "NEDA RAD", role: "Growth Strategist & Marketing" },
+  { name: "TEDDY OGBORN", role: "Social Media Lead" },
+  { name: "TAMSYN CHANDLER", role: "Stockists Manager & Events" },
+  { name: "CROFT & JOHNSON LLP", role: "Legal Counsel" },
+  { name: "BASHAR EID", role: "Web Developer" },
 ];
+
+const mobileColumns = [
+  [
+    "SASHA LANDAUER",
+    "MADELINE HAZE CURTIS",
+    "ARINA ZHURAVLEVA",
+    "MARY BERG",
+    "NEDA RAD",
+    "TAMSYN CHANDLER",
+  ],
+  [
+    "ANGELA BLACK",
+    "KATERINA PAVLIDIS",
+    "ANDI GRENE",
+    "BASHAR EID",
+    "CROFT & JOHNSON LLP",
+    "TEDDY OGBORN",
+  ],
+].map((column) => column.map((name) => people.find((p) => p.name === name)!));
 ---
 
 <Layout title="about" overlayHeader transparentFooter>
@@ -105,13 +82,28 @@ const people: Person[] = [
     </h2>
 
     <div
-      class="grid grid-cols-[auto_auto_auto] justify-between gap-x-14 gap-y-14 max-md:grid-cols-2 max-md:gap-6 max-md:text-center"
+      class="grid grid-cols-[auto_auto_auto] justify-between gap-x-14 gap-y-14 max-md:hidden"
     >
       {
         people.map((person) => (
-          <div class={person.mobile}>
+          <div>
             <p>{person.name}</p>
             <p class="whitespace-pre-line">{person.role}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-6 text-center md:hidden">
+      {
+        mobileColumns.map((column) => (
+          <div class="flex flex-col justify-between gap-6">
+            {column.map((person) => (
+              <div>
+                <p>{person.name}</p>
+                <p class="whitespace-pre-line">{person.role}</p>
+              </div>
+            ))}
           </div>
         ))
       }
