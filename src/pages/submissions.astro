@@ -2,41 +2,64 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="submissions" overlayHeader>
-  <div
-    class="flex min-h-dvh flex-col items-center justify-center gap-28 px-120"
-  >
-    <p class="text-statement text-center">
-      Submissions are currently closed. Sign up for our newsletter or follow us
-      on <a
-        href="https://www.instagram.com/notch.magazine/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-primary underline decoration-1 underline-offset-8"
-        >Instagram</a
-      > to be notified when submissions reopen.
-    </p>
-
-    <form
-      name="subscribe-submissions"
-      method="POST"
-      novalidate
-      data-netlify="netlify"
-      class="flex w-100 flex-col gap-1"
+<Layout title="submissions">
+  <div class="p-frame max-md:px-8 max-md:pt-38 max-md:pb-12">
+    <div
+      class="flex flex-col gap-8 px-85 text-justify text-3xl leading-tight max-md:px-6 max-md:text-center max-md:text-2xl"
     >
-      <input type="hidden" name="form-name" value="subscribe-submissions" />
-      <input
-        type="email"
-        required
-        name="email"
-        placeholder="Email"
-        class="border-primary rounded-sm border px-6 py-4 focus:outline-none aria-invalid:ring-2 aria-invalid:ring-red-500"
-      />
-      <button
-        type="submit"
-        class="bg-primary text-secondary hover:text-secondary cursor-pointer rounded-sm py-4 transition-colors duration-300 hover:bg-[rgb(101,101,101)]"
-        >Sign up</button
-      >
-    </form>
+      <p>Submissions are now open for ISSUE 005: SALT.</p>
+
+      <p>
+        We accept all mediums—from operatic scores to tattoos to essay pitches.
+        If submitting across multiple genres, please send separate emails with
+        the genre in the subject line.
+      </p>
+
+      <p>
+        For writing: Pieces up to 1,500 words are preferred. Longer work is
+        considered on occasion. Works in translation are welcome.
+      </p>
+
+      <p>
+        For the visual & sonic: Please send a high resolution image, audio file,
+        or link to your art. Artist statement optional.
+      </p>
+
+      <p>
+        Please note that, given the high volume of submissions, we can respond
+        only to those selected for publication. Submissions close January 5,
+        2027. Contributors will be compensated.
+      </p>
+
+      <p>
+        To submit, email your work and a brief bio to <a
+          href="mailto:submissions@notch.ink"
+          class="hover:text-primary underline decoration-1 underline-offset-8"
+          >submissions@notch.ink</a
+        >.
+      </p>
+    </div>
+
+    <!-- <form -->
+    <!--   name="subscribe-submissions" -->
+    <!--   method="POST" -->
+    <!--   novalidate -->
+    <!--   data-netlify="netlify" -->
+    <!--   class="flex w-100 flex-col gap-1" -->
+    <!-- > -->
+    <!--   <input type="hidden" name="form-name" value="subscribe-submissions" /> -->
+    <!--   <input -->
+    <!--     type="email" -->
+    <!--     required -->
+    <!--     name="email" -->
+    <!--     placeholder="Email" -->
+    <!--     class="border-primary rounded-sm border px-6 py-4 focus:outline-none aria-invalid:ring-2 aria-invalid:ring-red-500" -->
+    <!--   /> -->
+    <!--   <button -->
+    <!--     type="submit" -->
+    <!--     class="bg-primary text-secondary hover:text-secondary cursor-pointer rounded-sm py-4 transition-colors duration-300 hover:bg-[rgb(101,101,101)]" -->
+    <!--     >Sign up</button -->
+    <!--   > -->
+    <!-- </form> -->
   </div>
 </Layout>
