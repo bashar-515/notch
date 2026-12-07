@@ -93,9 +93,7 @@ const bodyClass = `max-md:h-dvh max-md:overflow-hidden max-md:bg-white ${home ? 
         {
           banner && (
             <a
-              href="https://notchmagazine.substack.com/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/shop#subscription"
               class="bg-primary text-secondary block overflow-hidden py-2 text-xl font-medium whitespace-nowrap select-none max-md:hidden"
             >
               <div class="marquee flex w-max">
@@ -103,12 +101,8 @@ const bodyClass = `max-md:h-dvh max-md:overflow-hidden max-md:bg-white ${home ? 
                   <div class="flex" aria-hidden={half === 1}>
                     {Array.from({ length: 10 }).map(() => (
                       <span class="flex items-center gap-1 px-12">
-                        <img
-                          src="/substack.png"
-                          alt=""
-                          class="h-[1.5em] w-auto"
-                        />
-                        NOTCH IS NOW ON SUBSTACK
+                        <span data-days-left />
+                        DAYS LEFT IN OUR HOLIDAY SPECIAL
                       </span>
                     ))}
                   </div>
@@ -358,19 +352,25 @@ const bodyClass = `max-md:h-dvh max-md:overflow-hidden max-md:bg-white ${home ? 
       >
         <div class="rounded-l-full">
           <a
-            href="https://notchmagazine.substack.com/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/shop#subscription"
             class="bg-primary text-secondary relative flex translate-x-full items-center gap-1 rounded-full px-6 py-2 text-xl font-medium whitespace-nowrap transition-transform duration-500 select-none group-hover:translate-x-0"
           >
-            <img src="/substack.png" alt="" class="h-[1.5em] w-auto" />
-            NOTCH IS NOW ON SUBSTACK
+            <span data-days-left />
+            DAYS LEFT IN OUR HOLIDAY SPECIAL
           </a>
         </div>
       </div>
     )
   }
 </BaseLayout>
+
+<script>
+  const days = Math.floor(
+    (Date.parse("2026-12-16T00:00:00-05:00") - Date.now()) / 86400000,
+  );
+  for (const el of document.querySelectorAll("[data-days-left]"))
+    el.textContent = String(Math.max(days, 0));
+</script>
 
 <!-- <style> -->
 <!--   @keyframes nav-fade-in { -->
