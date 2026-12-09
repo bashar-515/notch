@@ -1,42 +1,88 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const points = [
+  "Salt of body: tears, sweat, saliva, cellular biology (ion channels, synapses, etc.)",
+  "The capacity to hydrate life and dehydrate into death",
+  "Oceans, seas: communities near and life within (perhaps a piece about salt harvesting)",
+  "Taste and flavor, preservation, curing, mummification",
+  "Epicurean creed: what pleases in measure may displease in excess",
+  "Biblical pillar of salt: Lot’s wife punished for looking back",
+  "Historical salt: salt as currency, salt taxes contributed to French revolution",
+  "Crystallization: latticed texture born of interlocking molecules",
+];
 ---
 
-<Layout title="submissions" overlayHeader>
+<Layout title="submissions">
   <div
-    class="flex min-h-dvh flex-col items-center justify-center gap-28 px-120"
+    class="py-frame flex flex-1 flex-col items-center justify-center gap-21 max-md:gap-16 max-md:px-8 max-md:pt-38 max-md:pb-12"
   >
-    <p class="text-statement text-center">
-      Submissions are currently closed. Sign up for our newsletter or follow us
-      on <a
-        href="https://www.instagram.com/notch.magazine/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-primary underline decoration-1 underline-offset-8"
-        >Instagram</a
-      > to be notified when submissions reopen.
-    </p>
-
-    <form
-      name="subscribe-submissions"
-      method="POST"
-      novalidate
-      data-netlify="netlify"
-      class="flex w-100 flex-col gap-1"
+    <section
+      class="text-primary flex flex-col items-center gap-14 max-md:gap-8"
     >
-      <input type="hidden" name="form-name" value="subscribe-submissions" />
-      <input
-        type="email"
-        required
-        name="email"
-        placeholder="Email"
-        class="border-primary rounded-sm border px-6 py-4 focus:outline-none aria-invalid:ring-2 aria-invalid:ring-red-500"
-      />
-      <button
-        type="submit"
-        class="bg-primary text-secondary hover:text-secondary cursor-pointer rounded-sm py-4 transition-colors duration-300 hover:bg-[rgb(101,101,101)]"
-        >Sign up</button
+      <h1
+        class="text-center font-features-['ss05'] text-6xl leading-none font-medium tracking-tighter max-md:text-4xl"
       >
-    </form>
+        ISSUE 005: SALT
+      </h1>
+
+      <div
+        class="flex w-128 flex-col gap-8 text-justify text-2xl tracking-tight max-md:w-auto max-md:px-6"
+      >
+        <p>Possible points of inspiration below…</p>
+
+        <ul class="flex flex-col gap-2">
+          {
+            points.map((point) => (
+              <li class="relative pl-6 before:absolute before:left-0 before:content-['–']">
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="flex flex-col items-center gap-14 max-md:gap-8">
+      <h2
+        class="text-center font-features-['ss05'] text-6xl leading-none font-medium tracking-tighter max-md:text-4xl"
+      >
+        SUBMISSION GUIDELINES
+      </h2>
+
+      <div
+        class="flex w-128 flex-col gap-2 text-justify text-2xl tracking-tight max-md:w-auto max-md:px-6"
+      >
+        <p>
+          We accept all mediums—from operatic scores to tattoos to essay
+          pitches. If submitting across multiple genres, please send separate
+          emails with the genre in the subject line.
+        </p>
+
+        <p>
+          For writing: Pieces up to 1500 words are preferred. Longer work is
+          considered on occasion. Works in translation are welcome.
+        </p>
+
+        <p>
+          For the visual & sonic: Please send a high resolution image, audio
+          file, or link to your art. Artist statement optional.
+        </p>
+
+        <p>
+          Please note that, given the high volume of submissions, we can respond
+          only to those selected for publication. Submissions close January 5,
+          2027. Contributors will be compensated.
+        </p>
+
+        <p>
+          To submit, email your work and a brief bio to <a
+            href="mailto:submissions@notch.ink"
+            class="hover:text-primary underline decoration-1 underline-offset-8"
+            >submissions@notch.ink</a
+          >.
+        </p>
+      </div>
+    </section>
   </div>
 </Layout>
